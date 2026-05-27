@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyska Klädglosor med Artiklar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 { color: #333; font-size: 24px; }
+        .hint {
+            color: #666;
+            font-style: italic;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #004085; }
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .score {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>👕 Tyska Klädglosor 👗</h1>
+    <div class="hint">Kom ihåg att skriva <b>der</b>, <b>die</b> eller <b>das</b> framför ordet!</div>
+    <p id="question">Laddar...</p>
+    
+    <input type="text" id="user-input" placeholder="Exempel: der Mantel" autofocus autocomplete="off">
+    <br>
+    <button onclick="checkAnswer()">Svara</button>
+
+    <div id="feedback" class="feedback"></div>
+    <div id="score" class="score">Poäng: 0 / 0</div>
+</div>
+
+<script>
+    // Ordlista med korrekta tyska artiklar (der, die, das) i singular
+    const glosor = [
+        { german: "der Badeanzug", swedish: "baddräkt" },
+        { german: "die Badehose", swedish: "badbyxor" },
+        { german: "der Schuh", swedish: "sko" },
+        { german: "der Stiefel", swedish: "stövel" },
+        { german: "der Hausschuh", swedish: "toffel" },
+        { german: "der Turnschuh", swedish: "gympasko" },
+        { german: "die Sandale", swedish: "sandal" },
+        { german: "das Hemd", swedish: "skjorta" },
+        { german: "die Bluse", swedish: "blus" },
+        { german: "das T-Shirt", swedish: "t-shirt" },
+        { german: "der Rock", swedish: "kjol" },
+        { german: "der Pullover", swedish: "tröja" },
+        { german: "das Unterhemd", swedish: "undertröja" },
+        { german: "die Unterhose", swedish: "underbyxor" },
+        { german: "die Hose", swedish: "byxor" },
+        { german: "der Regenmantel", swedish: "regnrock" },
+        { german: "der Schlafanzug", swedish: "pyjamas" },
+        { german: "die Socke", swedish: "strumpa" },
+        { german: "die Jacke", swedish: "jacka" },
+        { german: "das Kleid", swedish: "klänning" },
+        { german: "das Nachthemd", swedish: "nattlinne" },
+        { german: "der Schal", swedish: "halsduk" },
+        { german: "die Mütze", swedish: "mössa" },
+        { german: "der Handschuh", swedish: "handske" },
+        { german: "das Kopftuch", swedish: "huvudduk" },
+        { german: "der Hut", swedish: "hatt" },
+        { german: "der Mantel", swedish: "kappa" }
+    ];
+
+    let currentWord = {};
+    let score = 0;
+    let totalAttempts = 0;
+
+    function nextWord() {
+        const randomIndex = Math.floor(Math.random() * glosor.length);
+        currentWord = glosor[randomIndex];
+        document.getElementById("question").innerText = `Vad är '${currentWord.swedish}' på tyska?`;
+        document.getElementById("user-input").value = "";
+    }
+
+    function checkAnswer() {
+        const userInput = document.getElementById("user-input").value.trim();
+        const feedbackDiv = document.getElementById("feedback");
+
+        if (userInput === "") return;
+
+        totalAttempts++;
+
+        // Ersätter flera mellanslag i rad med ett enda för att förhindra felaktig bedömning
+        const cleanInput = userInput.replace(/\s+/g, ' ');
+
+        if (cleanInput.toLowerCase() === currentWord.german.toLowerCase()) {
+            feedbackDiv.innerText = "Rätt! 🎉";
+            feedbackDiv.style.color = "green";
+            score++;
+        } else {
+            feedbackDiv.innerText = `Fel! Rätt svar är: ${currentWord.german}`;
+            feedbackDiv.style.color = "red";
+        }
+
+        document.getElementById("score").innerText = `Poäng: ${score} / ${totalAttempts}`;
+
+        setTimeout(() => {
+            feedbackDiv.innerText = "";
+            nextWord();
+        }, 2000); // Ger dig 2 sekunder att titta på rätt svar innan nästa ord laddas
+    }
+
+    document.getElementById("user-input").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            checkAnswer();
+        }
+    });
+
+    nextWord();
+</script>
+
+</body>
+</html>
